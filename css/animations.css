@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: depart 180ms ease-in both; }
+  ::view-transition-new(root) { animation: arrive var(--normal) ease-out both; }
+  .intro { animation: arrive 320ms ease-out both; }
+  .down { animation: nudge 1.55s ease-in-out 3; }
+  .cover img { transition: transform 320ms ease; }
+  .cover h3, .back, address a { transition: color var(--fast); }
+  .art { transition: filter var(--fast); }
+  .arriving { animation: arrive var(--normal) ease-out both; }
+  .viewer[open] { animation: fade-in 190ms ease-out both; }
+  .viewer[open].closing { animation: fade-out var(--fast) ease-in both; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes depart { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes nudge { 50% { transform: translateY(.09em); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sprite:not(.ready) img { visibility: hidden; }
+}

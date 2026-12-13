@@ -1,0 +1,74 @@
+/* The video fills the width. The copy stays independent of the media. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(26rem, 39vw, 76svh);
+  padding: 4.5rem var(--gutter);
+  background: var(--color-surface) url("../assets/cover_pixel_art.jpg") center / cover;
+}
+.hero video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+.hero video, .game_art .works :is(video, img), .game_art dialog img, .sprite > * { image-rendering: pixelated; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 52% 80% at center, rgb(29 24 31 / 42%), transparent 94%);
+}
+.intro {
+  text-align: center;
+  font-size: clamp(1.35rem, 2.3vw, 2.8rem);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  color: var(--paper);
+  text-shadow: 0 2px 5px #24192bcc, 0 1px 14px #24192b88;
+}
+.intro h1 {
+  font-size: clamp(6rem, 11vw, 13rem);
+  letter-spacing: -.07em;
+  margin: .045em 0 .075em;
+  line-height: .96;
+  text-shadow: 0 .036em 0 #4533388c, 0 .035em .14em #27162655;
+}
+.alias { font-size: 1.1em; font-weight: 750; }
+.role { margin-top: 1.05em; text-wrap: balance; font-size: clamp(1rem, 1.44vw, 1.625rem); letter-spacing: .005em; font-weight: 600; }
+.hero .languages { position: absolute; top: clamp(1rem, 2.3vw, 2.5rem); right: clamp(1rem, 3vw, 4rem); }
+.portfolio { padding-bottom: clamp(5rem, 10vw, 12rem); }
+#portfolio { text-align: center; padding-block: clamp(3.2rem, 6.2vw, 7.5rem); font-size: var(--display); }
+#portfolio a { display: inline-flex; gap: .44em; align-items: center; }
+.down { width: .48em; height: .6em; color: var(--color-accent); }
+.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 6rem) clamp(1.75rem, 3.5vw, 4.6rem); }
+.cover h3 { font-size: clamp(1.55rem, 2.85vw, 3.25rem); margin-bottom: .48em; }
+.frame { overflow: hidden; border-radius: var(--radius); background: white; }
+.frame img { width: 100%; }
+.contact { background: var(--color-surface); }
+.contact .wrap { max-width: 78rem; display: grid; grid-template-columns: 46% 54%; align-items: center; padding-block: clamp(2.75rem, 5vw, 6rem); }
+.contact img { width: 100%; }
+.contact h2 { font-size: clamp(2.45rem, 4.5vw, 5rem); }
+address { display: grid; justify-items: start; gap: .45rem; margin-top: clamp(1.3rem, 2.2vw, 2.75rem); font-style: normal; font-size: clamp(1.05rem, 1.6vw, 1.7rem); font-weight: 550; }
+address a, .back { display: inline-flex; gap: .7em; align-items: center; min-height: 44px; }
+address svg { width: 1.25em; color: #885936; }
+.page-nav { padding-top: clamp(1rem, 2.8vw, 3rem); display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.back { font-weight: 650; }
+.page-heading { display: flex; align-items: center; gap: clamp(.5rem, 1.75vw, 2rem); margin-block: clamp(2rem, 4.25vw, 5rem) clamp(1.8rem, 3.4vw, 4rem); }
+.page-heading h1 { font-size: var(--display); }
+.sprite { position: relative; flex: none; width: clamp(3.8rem, 7.5vw, 7rem); }
+.project { margin-top: clamp(4rem, 7.5vw, 10rem); padding-top: clamp(3rem, 5vw, 6rem); border-top: 1px solid var(--color-detail); }
+.project h2 { font-size: clamp(2.15rem, 4.6vw, 5.2rem); margin-bottom: .9em; }
+footer { padding-block: clamp(3rem, 5vw, 6rem); }
+
+/* Native grid fallback. JS positions whole blocks, never individual variants. */
+.gallery { --columns: 3; display: grid; gap: var(--gap); grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-items: start; }
+.game_art .gallery { --columns: 2; }
+.game_art .gallery > .art { grid-column: 1 / -1; }
+.art, .gallery .film { display: block; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); }
+.gallery.packed { display: block; position: relative; }
+.gallery.packed > * { position: absolute; width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns)); }
+.game_art .gallery.packed > .art { width: 100%; }
+.art { cursor: zoom-in; }
+.gallery :is(img, video) { width: 100%; }
+.flowers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) * .52); }
+.flowers .art:first-child { grid-column: 1 / -1; }
